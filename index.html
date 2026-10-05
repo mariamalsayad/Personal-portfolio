@@ -2,7 +2,10 @@
 <html lang="en">
   
 <head>
-
+  <link
+  href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Caveat:wght@400;500&family=Caveat+Brush&display=swap"
+  rel="stylesheet"
+>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Page</title>
@@ -20,6 +23,83 @@
  
 </head>
 
+
+<script>
+function startTyping() {
+  const headings = [
+    document.querySelector("#about .intro"),
+    document.querySelector("#about h2")
+  ];
+
+  if (headings.some(heading => !heading)) return;
+
+  const sentences = [
+    "Hi, Mariam Here!",
+    "I create stuff, sometimes."
+  ];
+
+  const outputs = headings.map((heading, index) => {
+    heading.textContent = "";
+    heading.classList.add("typing-heading");
+    heading.setAttribute("aria-label", sentences[index]);
+
+    // Holds the space so the paragraph doesn't move while typing.
+    const space = document.createElement("span");
+    space.className = "typing-space";
+    space.textContent = sentences[index];
+    space.setAttribute("aria-hidden", "true");
+
+    const text = document.createElement("span");
+    text.className = "typing-text";
+    text.setAttribute("aria-hidden", "true");
+
+    heading.append(space, text);
+
+    return text;
+  });
+
+  function typeLine(lineIndex) {
+    if (lineIndex >= sentences.length) return;
+
+    const output = outputs[lineIndex];
+    const sentence = sentences[lineIndex];
+    let characterIndex = 0;
+
+    output.classList.add("typing-active");
+
+    function typeCharacter() {
+      if (characterIndex < sentence.length) {
+        const character = sentence[characterIndex];
+        output.textContent += character;
+        characterIndex++;
+
+        // Slightly different speeds make the typing feel natural.
+        const delay = /[,.!]/.test(character)
+          ? 320
+          : 75 + Math.random() * 70;
+
+        setTimeout(typeCharacter, delay);
+      } else {
+        setTimeout(() => {
+          output.classList.remove("typing-active");
+          typeLine(lineIndex + 1);
+        }, 450);
+      }
+    }
+
+    typeCharacter();
+  }
+
+  setTimeout(() => typeLine(0), 500);
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", startTyping);
+} else {
+  startTyping();
+}
+</script>
+
 <body> 
 <nav>
   <p>Mariam Alsayad</p>
@@ -35,7 +115,7 @@
 <div id="about">
   <h1 class="intro">Hi, Mariam Here!</h1>
   <h2> I create stuff, sometimes.</h2>
-  <img class="profoliopic" src="me.png" />
+  
   <p class="aboutmyslef">
     Hey! I’m Mariam, a Computer Science student at Simon Fraser University. I am passionate about building meaningful, user-friendly software. I enjoy solving problems through code and turning ideas into real, working applications.
     When I’m not deep in code, you’ll find me on the tennis court or binge-watching a series!
@@ -64,6 +144,17 @@
 </div>
 
   <div class="image-row">
+       <div class="project">
+      <a href="https://beyond-words.tech">
+        <div class="square" data-aos="fade-up" data-aos-delay="400">
+          <i id="document-icon" class="fa-solid fa-folder fa-2x"></i>
+          <p class="project-title">Beyond Words</p>
+          <p class="description"> A web-app that can help bridge communication gaps between ASL users and people unfamiliar with sign language. The prototype recognizes a limited set of signs and turns them into spoken audio.
+        </div>
+        
+      </a>
+    </div>
+
     <div class="project">
       <a href="https://mariam-skin-analyzer.netlify.app">
         <div class="square" data-aos="fade-up" data-aos-delay="0">
@@ -93,18 +184,7 @@
       </a>
     </div>
 
-    <div class="project">
-      <a href="https://github.com/mariamalsayad/restaurant-recommender.git">
-        <div class="square" data-aos="fade-up" data-aos-delay="400">
-          <i id="document-icon" class="fa-solid fa-folder fa-2x"></i>
-          <p class="project-title">Restaurant Recommender</p>
-          <p class="description"> Python CLI app that asks users preference questions to recommend a Vancouver based restaurant.
-• Designed using a branching decision system weighing cuisine type, ambiance, dietary needs, and vibe.
-</p>
-        </div>
-        
-      </a>
-    </div>
+ 
 
   </div>
 

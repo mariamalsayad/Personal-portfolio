@@ -554,4 +554,123 @@ footer {
 
 
 }
+/* ABOUT SECTION */
+#about {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 80px 0 55px;
+  text-align: center;
+  scroll-margin-top: 110px;
+}
 
+#about .intro {
+  margin: 0;
+  font-family: "Abril Fatface", serif;
+  font-size: clamp(36px, 6vw, 70px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+#about h2 {
+  margin: 12px 0 0;
+  font-family: "Caveat Brush", cursive;
+  font-size: clamp(27px, 4vw, 40px);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+#about .aboutmyslef {
+  max-width: 640px;
+  margin: 32px auto 0;
+  padding: 0;
+  text-align: left;
+  font-family: "Caveat", cursive;
+  font-size: 24px;
+  line-height: 1.65;
+}
+
+#about .icons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin: 28px 0 0;
+}
+
+#about .icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: #E08E6C;
+}
+
+#about .icons i {
+  font-size: 32px;
+}
+
+#about .icons a:hover {
+  opacity: 0.7;
+}
+
+#about .icons a:focus-visible {
+  outline: 2px solid #45474B;
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+
+/* Reserve the full heading space so typing causes no layout jumps. */
+#about .typing-heading {
+  display: grid;
+}
+
+#about .typing-space,
+#about .typing-text {
+  grid-area: 1 / 1;
+  overflow-wrap: anywhere;
+}
+
+#about .typing-space {
+  visibility: hidden;
+}
+
+#about .typing-text::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 0.85em;
+  margin-left: 4px;
+  vertical-align: -0.05em;
+  background: #E08E6C;
+  visibility: hidden;
+}
+
+#about .typing-active::after {
+  visibility: visible;
+  animation: about-caret 0.8s step-end infinite;
+}
+
+@keyframes about-caret {
+  50% { opacity: 0; }
+}
+
+@media (max-width: 600px) {
+  #about {
+    padding-top: 52px;
+    padding-bottom: 40px;
+  }
+
+  #about .aboutmyslef {
+    margin-top: 26px;
+    font-size: 22px;
+    line-height: 1.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #about .typing-active::after {
+    animation: none;
+  }
+}

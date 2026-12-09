@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6e9c6">
+  <title>Projects | Mariam</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="portfolio.js" defer></script>
+</head>
+<body class="projects-page">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <nav class="notebook-nav" aria-label="Portfolio">
+      <div class="page-links">
+        <a class="page-link" href="index.html">About</a>
+        <a class="page-link" href="projects.html" aria-current="page">Projects</a>
+        <a class="page-link" href="skills.html">Skills</a>
+      </div>
+      <div class="profile-links" id="connect">
+        <a href="https://github.com/mariamalsayad" aria-label="GitHub">
+          <span class="notebook-icon github-icon" aria-hidden="true"></span>
+        </a>
+        <a href="https://www.linkedin.com/in/mariam-alsayad-8740a4264/?skipRedirect=true" aria-label="LinkedIn">
+          <span class="notebook-icon linkedin-icon" aria-hidden="true"></span>
+        </a>
+        <a href="mailto:mariamalsayad235@gmail.com" aria-label="Email">
+          <span class="notebook-icon email-icon" aria-hidden="true"></span>
+        </a>
+      </div>
+    </nav>
+  </header>
+  <main class="page-view projects-view" id="content" tabindex="-1">
+    <section class="notebook-page" aria-labelledby="projects">
+      <h1 class="page-title ink-underline" id="projects">Projects</h1>
+      <div class="project-list">
+        <article class="project-card lilac">
+          <div class="project-art" aria-hidden="true">
+            <span class="notebook-icon speech-icon"></span>
+          </div>
+          <div class="project-info">
+            <h2 class="project-title">Beyond Words</h2>
+            <p class="project-description">Led backend integration for an ASL-to-speech prototype that recognizes a limited set of signs in real time.</p>
+            <ul class="tag-list" aria-label="Technology stack">
+              <li>React</li>
+              <li>FastAPI</li>
+              <li>MediaPipe</li>
+              <li>ElevenLabs</li>
+            </ul>
+          </div>
+          <a class="project-link" href="https://beyond-words.tech/" aria-label="Beyond Words live demo">Live demo</a>
+        </article>
+
+        <article class="project-card sage">
+          <div class="project-art" aria-hidden="true">
+            <span class="notebook-icon ingredient-icon"></span>
+          </div>
+          <div class="project-info">
+            <h2 class="project-title">Skin Analyzer</h2>
+            <p class="project-description">Built a skincare quiz and ingredient analyzer with JSON scoring and a serverless API.</p>
+            <ul class="tag-list" aria-label="Technology stack">
+              <li>React</li>
+              <li>JSON</li>
+              <li>Netlify Functions</li>
+            </ul>
+          </div>
+          <a class="project-link" href="https://mariam-skin-analyzer.netlify.app/" aria-label="Skin Analyzer live demo">Live demo</a>
+        </article>
+
+        <article class="project-card peach">
+          <div class="project-art" aria-hidden="true">
+            <span class="notebook-icon board-icon"></span>
+          </div>
+          <div class="project-info">
+            <h2 class="project-title">Connect 4</h2>
+            <p class="project-description">Built a C++ terminal game with win detection, input validation, and a computer opponent.</p>
+            <ul class="tag-list" aria-label="Technology stack">
+              <li>C++</li>
+              <li>Game logic</li>
+            </ul>
+          </div>
+          <a class="project-link" href="https://github.com/mariamalsayad/connect-4" aria-label="View Connect 4 source code">View code</a>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

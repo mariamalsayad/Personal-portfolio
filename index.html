@@ -1,265 +1,53 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  
 <head>
-  <link
-  href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Caveat:wght@400;500&family=Caveat+Brush&display=swap"
-  rel="stylesheet"
->
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6e9c6">
+  <title>Mariam | Computing Science at SFU</title>
   <link rel="stylesheet" href="styles.css">
-
-
-<title>Mariam Alsayad</title>
-
-<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
-
-<link 
-  href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Poppins&display=swap"
-  rel="stylesheet"/>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
- 
+  <script src="portfolio.js" defer></script>
 </head>
-
-
-<script>
-function startTyping() {
-  const headings = [
-    document.querySelector("#about .intro"),
-    document.querySelector("#about h2")
-  ];
-
-  if (headings.some(heading => !heading)) return;
-
-  const sentences = [
-    "Hi, Mariam Here!",
-    "I create stuff, sometimes."
-  ];
-
-  const outputs = headings.map((heading, index) => {
-    heading.textContent = "";
-    heading.classList.add("typing-heading");
-    heading.setAttribute("aria-label", sentences[index]);
-
-    // Holds the space so the paragraph doesn't move while typing.
-    const space = document.createElement("span");
-    space.className = "typing-space";
-    space.textContent = sentences[index];
-    space.setAttribute("aria-hidden", "true");
-
-    const text = document.createElement("span");
-    text.className = "typing-text";
-    text.setAttribute("aria-hidden", "true");
-
-    heading.append(space, text);
-
-    return text;
-  });
-
-  function typeLine(lineIndex) {
-    if (lineIndex >= sentences.length) return;
-
-    const output = outputs[lineIndex];
-    const sentence = sentences[lineIndex];
-    let characterIndex = 0;
-
-    output.classList.add("typing-active");
-
-    function typeCharacter() {
-      if (characterIndex < sentence.length) {
-        const character = sentence[characterIndex];
-        output.textContent += character;
-        characterIndex++;
-
-        // Slightly different speeds make the typing feel natural.
-        const delay = /[,.!]/.test(character)
-          ? 320
-          : 75 + Math.random() * 70;
-
-        setTimeout(typeCharacter, delay);
-      } else {
-        setTimeout(() => {
-          output.classList.remove("typing-active");
-          typeLine(lineIndex + 1);
-        }, 450);
-      }
-    }
-
-    typeCharacter();
-  }
-
-  setTimeout(() => typeLine(0), 500);
-}
-
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", startTyping);
-} else {
-  startTyping();
-}
-</script>
-
-<body> 
-<nav>
-  <p>Mariam Alsayad</p>
-  <div class="navlinks">
-    <a href="#about"> About </a>
-    <a href="#projects"> Projects </a>
-    <a href="#skills"> Skills </a>
-    <a href="#connect"> Connect </a>
-  </div>
-</nav>
-
-<div class="container">
-<div id="about">
-  <h1 class="intro">Hi, Mariam Here!</h1>
-  <h2> I create stuff, sometimes.</h2>
-  
-  <p class="aboutmyslef">
-    Hey! I’m Mariam, a Computer Science student at Simon Fraser University. I am passionate about building meaningful, user-friendly software. I enjoy solving problems through code and turning ideas into real, working applications.
-    When I’m not deep in code, you’ll find me on the tennis court or binge-watching a series!
-  </p>
-  <div class="icons">
-  <a href="mailto:mariamalsayad235@gmail.com">
-<i class="fa-solid fa-envelope fa-3x"></i>
-  </a>
-
-  <a href="https://github.com/mariamalsayad">
-  <i class="fa-brands fa-github fa-3x" ></i>
-  </a>
-
-  <a href="https://www.linkedin.com/in/mariam-alsayad-8740a4264/?skipRedirect=true">
-  <i class="fa-brands fa-linkedin fa-3x"></i>
-  </a>
-
-  </div>
-</div>
-</div>
-
-<div class="container">
-
-<div id="projects">
-  <h1 class="title">Projects</h1>
-</div>
-
-  <div class="image-row">
-       <div class="project">
-      <a href="https://beyond-words.tech">
-        <div class="square" data-aos="fade-up" data-aos-delay="400">
-          <i id="document-icon" class="fa-solid fa-folder fa-2x"></i>
-          <p class="project-title">Beyond Words</p>
-          <p class="description"> A web-app that can help bridge communication gaps between ASL users and people unfamiliar with sign language. The prototype recognizes a limited set of signs and turns them into spoken audio.
+<body class="about-page">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <nav class="notebook-nav" aria-label="Portfolio">
+      <div class="page-links">
+        <a class="page-link" href="index.html" aria-current="page">About</a>
+        <a class="page-link" href="projects.html">Projects</a>
+        <a class="page-link" href="skills.html">Skills</a>
+      </div>
+      <div class="profile-links" id="connect">
+        <a href="https://github.com/mariamalsayad" aria-label="GitHub">
+          <span class="notebook-icon github-icon" aria-hidden="true"></span>
+        </a>
+        <a href="https://www.linkedin.com/in/mariam-alsayad-8740a4264/?skipRedirect=true" aria-label="LinkedIn">
+          <span class="notebook-icon linkedin-icon" aria-hidden="true"></span>
+        </a>
+        <a href="mailto:mariamalsayad235@gmail.com" aria-label="Email">
+          <span class="notebook-icon email-icon" aria-hidden="true"></span>
+        </a>
+      </div>
+    </nav>
+  </header>
+  <main class="page-view about-view" id="content" tabindex="-1">
+    <section class="about-panel" id="about" aria-labelledby="intro">
+      <div class="profile">
+        <h1 class="intro" id="intro" aria-label="Hi, I’m Mariam" data-typing>
+          <span class="intro-greeting" aria-hidden="true">Hi, I’m</span>
+          <span class="intro-name ink-underline" aria-hidden="true">Mariam</span>
+        </h1>
+        <p class="affiliation">Computing Science at SFU</p>
+        <p class="about-copy">
+        Hey! I’m Mariam, a Computer Science student at Simon Fraser University. I am passionate about building meaningful, user-friendly software. I enjoy solving problems through code and turning ideas into real, working applications.
+        When I’m not deep in code, you’ll find me on the tennis court or binge-watching a series!
+      </p>
+        <div class="about-actions">
+          <a class="primary-link" href="projects.html">View projects</a>
+          <p class="sticky-note">I create stuff,<br>sometimes.</p>
         </div>
-        
-      </a>
-    </div>
-
-    <div class="project">
-      <a href="https://mariam-skin-analyzer.netlify.app">
-        <div class="square" data-aos="fade-up" data-aos-delay="0">
-          <i id="document-icon" class="fa-solid fa-folder fa-2x"></i>
-          <p class="project-title">Skin Analyzer</p>
-          <p class="description">A React-based skincare app combining 
-            a personalized ingredient-recommendation quiz with an 
-            AI-powered skincare ingredients analyzer. Built with a 
-            JSON-driven schema for scoring logic and a serverless 
-            backend to securely handle OpenAI API calls.</p>
-        </div>
-        
-      </a>
-    </div>
-
-    <div class="project">
-      <a href="https://github.com/mariamalsayad/connect-4.git">
-        <div class="square" data-aos="fade-up" data-aos-delay="200">
-          <i id="document-icon" class="fa-solid fa-folder  fa-2x"></i>
-          <p class="project-title">Connect 4</p>
-          <p class="description"> A two-player Connect Four game built in C++, 
-            featuring full game logic, win detection, 
-            and the option to play against another 
-            player or the computer.</p>
-        </div>
-        
-      </a>
-    </div>
-
- 
-
-  </div>
-
-
-<div class="container">
-  <div id="skills">
-  <h1 class="title">Skills</h1>
-  <div class="skillsicon">
-  <img src="c-.png" class="cppicon" data-aos="fade-up">
-  <i class="fa-brands fa-js fa-5x"data-aos="fade-up" data-aos-delay="600"></i>
-  <i class="fa-brands fa-python fa-5x"data-aos="fade-up" data-aos-delay="300"></i>
-  <i class="fa-brands fa-html5 fa-5x"data-aos="fade-up" data-aos-delay="600"></i>
-  
-  </div>
-</div>
-
-<button class="button"> Download CV</button>
-</div> 
-
-<h1 class="title">Let's Connect!</h1>
-  
-<section class="connect-section">
-<div id="connect">
-
-<div class="card">
-
-  <div class="icon email">
-  <i class="fa-solid fa-envelope-open fa-2x"></i>
-  </div>
-  <div class="text">
-  <p class="connectitle">Send me an email</p>
-  
-  </div>
-
-
-  <a class="btn" href="mailto:mariamalsayad235@gmail.com">
-  Compose Email
-  <i class="fa-solid fa-arrow-right-long"></i>
-</a>
-
-</div>
-
-
-<div class="card">
-
-  <div class="icon linkedin">
-    <i class="fa-brands fa-linkedin-in fa-2x"></i>
-  </div>
-
-  <div class="text">
-    <p class="connectitle">Connect on LinkedIn</p>
-   
-  </div>
-
-  <a class="btn blue" href="https://www.linkedin.com/in/mariam-alsayad-8740a4264/?skipRedirect=true">
-    View Profile
-    <i class="fa-solid fa-arrow-right-long"></i>
-  </a>
-
-</div>
-</section>
-
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-<script>
-  AOS.init();
-  if (window.location.hash) {
-  history.replaceState(null, null, ' ');
-}
-</script>
-
+      </div>
+    </section>
+  </main>
 </body>
-</html>
-
-<footer>
-© 2025 Mariam Alsayad. All rights reserved.
-</footer>
 </html>

@@ -167,9 +167,6 @@ a:focus-visible {
 .github-icon { --icon-position: 0%; }
 .linkedin-icon { --icon-position: 20%; }
 .email-icon { --icon-position: 40%; }
-.speech-icon { --icon-position: 60%; }
-.ingredient-icon { --icon-position: 80%; }
-.board-icon { --icon-position: 100%; }
 
 .page-view {
   min-width: 0;
@@ -348,16 +345,15 @@ a:focus-visible {
 }
 
 .project-art {
-  display: grid;
-  place-items: center;
+  display: block;
   width: clamp(3.35rem, 7vw, 4.8rem);
+  height: auto;
   aspect-ratio: 0.94;
+  object-fit: contain;
   border: 1px solid var(--chip-edge);
   border-radius: 0.55rem;
   background: var(--chip);
 }
-
-.project-art .notebook-icon { width: min(70%, 2.72rem); }
 
 .project-title {
   font: 720 clamp(1.33rem, 2.55vw, 1.83rem)/1.1 var(--heading-font);

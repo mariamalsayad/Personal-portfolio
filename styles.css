@@ -45,9 +45,9 @@
   background-image:
     radial-gradient(circle, #9d7a46a3 1.08px, transparent 1.34px),
     radial-gradient(ellipse at 48% 40%, #faf0d6, var(--paper) 78%);
-  background-size: 24px 24px, cover;
+  background-size: 21px 21px, cover;
   color: var(--ink);
-  font: 100%/1.5 "DM Sans", system-ui, sans-serif;
+  font: 87.5%/1.5 "DM Sans", system-ui, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -240,15 +240,21 @@ a:focus-visible {
 .typing-space { visibility: hidden; }
 .typing-text { justify-self: start; position: relative; }
 
-.typing-active::after {
+.typing-caret::before,
+.intro-name:not(.typing-heading)::before {
   content: "";
   position: absolute;
-  left: calc(100% + 0.045em);
-  top: 0.14em;
-  width: 2px;
-  height: 0.77em;
+  inset-inline-start: calc(100% + 0.07em);
+  inset-block-start: 0.16em;
+  width: max(2px, 0.034em);
+  height: 0.74em;
+  border-radius: 1px;
   background: var(--accent);
+  pointer-events: none;
 }
+
+.typing-finished::before { animation: caret-blink 0.95s step-end 3; }
+@keyframes caret-blink { 50% { opacity: 0; } }
 
 .affiliation {
   margin-top: clamp(1.1rem, 2.55vh, 1.55rem);
@@ -264,22 +270,6 @@ a:focus-visible {
   line-height: 1.55;
   text-wrap: pretty;
 }
-
-.primary-link {
-  display: inline-grid;
-  place-items: center;
-  min-height: 2.85rem;
-  margin-top: clamp(1rem, 2.7vh, 1.55rem);
-  padding: 0.5rem 1.35rem;
-  border: 1px solid #793e2b;
-  border-radius: 0.5rem;
-  background: #793e2b;
-  box-shadow: 2px 3px 0 var(--shadow);
-  color: var(--surface);
-  font-weight: 700;
-}
-
-.primary-link:hover { background: #683424; }
 
 .sticky-note {
   position: absolute;
@@ -332,6 +322,7 @@ a:focus-visible {
 .sage { --chip: #e3e7d5; --chip-ink: #40523e; --chip-edge: #b8c1a4; }
 .rose { --chip: #f1dad8; --chip-ink: #6e3b45; --chip-edge: #cbabae; }
 .blue { --chip: #dfe8e7; --chip-ink: #365559; --chip-edge: #adc0c1; }
+.honey { --chip: #f2e2b9; --chip-ink: #68491f; --chip-edge: #c8ae76; }
 
 .project-list {
   display: grid;
@@ -417,13 +408,14 @@ a:focus-visible {
 
 .project-link:hover { background: var(--highlight); }
 
-.ruled-title, .skill-group h2 {
+.ruled-title {
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
   color: var(--ink);
   font-size: clamp(1.05rem, 2.6vw, 1.32rem);
   font-weight: 730;
 }
-
-.ruled-title { display: flex; align-items: center; gap: 0.72rem; }
 
 .ruled-title::after {
   content: "";
@@ -433,8 +425,8 @@ a:focus-visible {
 
 .language-list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 7.8rem));
-  gap: clamp(0.45rem, 3.4vw, 2rem);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(0.8rem, 3vw, 1.8rem);
   margin: clamp(0.7rem, 1.9vh, 1.1rem) 0 0;
   padding: 0;
   list-style: none;
@@ -484,21 +476,6 @@ a:focus-visible {
   background: var(--chip-edge);
 }
 
-.skill-groups {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(0.9rem, 3vh, 1.55rem) clamp(1.15rem, 5vw, 2.7rem);
-  margin-top: clamp(1.1rem, 4.3vh, 2.15rem);
-}
-
-.skill-group {
-  border-top: 1px solid var(--edge);
-  padding-top: 0.55rem;
-}
-
-.skill-group:last-child { grid-column: 1 / -1; }
-.skill-group .tag-list { margin-top: 0.52rem; }
-
 .pencil-trail {
   position: fixed;
   z-index: 4;
@@ -509,32 +486,27 @@ a:focus-visible {
 }
 
 @media (any-pointer: fine) {
-  :root { cursor: url("assets/pencil.png") 3 28, auto; }
-  a { cursor: url("assets/pencil.png") 3 28, pointer; }
+  :root { cursor: url("assets/pencil.png") 3 25, auto; }
+  a { cursor: url("assets/pencil.png") 3 25, pointer; }
 }
 
 @media (max-width: 62rem) {
-  .about-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 0.55rem 0.95rem;
-    margin-top: clamp(0.9rem, 2.7vh, 1.55rem);
-  }
-
-  .primary-link { margin-top: 0; padding-inline: 1rem; }
-
   .sticky-note {
     position: relative;
     inset: auto;
+    width: fit-content;
+    margin: clamp(1rem, 3vh, 1.4rem) auto 0;
     padding: 0.75rem 0.9rem 0.7rem;
     font-size: clamp(1.21rem, 2.5vw, 1.51rem);
   }
 }
 
+@media (max-width: 44rem) {
+  .language-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 @media (max-width: 37rem) {
-  :root { background-size: 21px 21px, cover; }
+  :root { font-size: 100%; }
   .about-view { padding-block: 1rem; }
   .about-panel { width: calc(100% - 2.6rem); }
   .intro-name { font-size: clamp(3.45rem, 13.7vw, 4.3rem); }
@@ -557,7 +529,6 @@ a:focus-visible {
   .project-card .tag-list { grid-area: tags; margin-top: 0; }
   .tag-list { gap: 0.2rem 0.24rem; }
   .tag-list li { padding: 0.18rem 0.31rem; font-size: 0.75rem; }
-  .skill-groups { grid-template-columns: 1fr; }
 }
 
 @media (max-height: 39rem) {
@@ -569,8 +540,6 @@ a:focus-visible {
 }
 
 @media (max-width: 37rem) and (max-height: 39rem) {
-  .about-actions { gap: 0.5rem; margin-top: 0.85rem; }
-  .about-actions .primary-link { min-height: 2.58rem; padding-inline: 0.65rem; }
   .sticky-note { padding-inline: 0.65rem; font-size: 1.15rem; }
   .projects-view .notebook-page { width: calc(100% - 1.55rem); }
   .projects-view .page-title { font-size: 2.26rem; margin-bottom: 0.67rem; }
@@ -583,5 +552,6 @@ a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .project-card { transition: none; }
   .project-card:is(:hover, :focus-within) { transform: none; }
+  .typing-finished::before { animation: none; }
   .pencil-trail { display: none; }
 }

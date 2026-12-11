@@ -24,26 +24,30 @@ function typeGreeting() {
     if (!line) return;
 
     let position = 0;
-    line.output.classList.add("typing-active");
+    line.output.classList.add("typing-caret");
 
     function typeCharacter() {
       position += 1;
       line.output.textContent = line.text.slice(0, position);
 
       if (position < line.text.length && !reducedMotion.matches) {
-        window.setTimeout(typeCharacter, 32);
+        window.setTimeout(typeCharacter, 55);
         return;
       }
 
       line.output.textContent = line.text;
-      line.output.classList.remove("typing-active");
-      typeLine(lineIndex + 1);
+      if (lineIndex === lines.length - 1) {
+        line.output.classList.add("typing-finished");
+      } else {
+        line.output.classList.remove("typing-caret");
+        typeLine(lineIndex + 1);
+      }
     }
 
     typeCharacter();
   }
 
-  typeLine(0);
+  window.setTimeout(() => typeLine(0), 125);
 }
 
 function addPencilTrail() {
@@ -90,7 +94,7 @@ function addPencilTrail() {
       const end = points[index];
       const opacity = 0.36 * Math.max(0, 1 - (now - start.time) / duration);
 
-      ink.strokeStyle = `rgba(104, 69, 38, ${opacity})`;
+      ink.strokeStyle = `rgba(72, 64, 54, ${opacity})`;
       ink.beginPath();
       ink.moveTo(start.x, start.y);
       ink.lineTo(end.x, end.y);

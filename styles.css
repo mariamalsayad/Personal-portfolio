@@ -387,7 +387,7 @@ a:focus-visible {
   font: 500 0.85rem/1.2 var(--mono-font);
 }
 
-.project-link {
+.project-link, .project-status {
   align-self: start;
   display: grid;
   place-items: center;
@@ -403,6 +403,12 @@ a:focus-visible {
 }
 
 .project-link:hover { background: var(--highlight); }
+
+.project-status {
+  border-color: var(--chip-edge);
+  background: var(--chip);
+  color: var(--chip-ink);
+}
 
 .ruled-title {
   display: flex;
@@ -538,7 +544,7 @@ a:focus-visible {
   .project-info { display: contents; }
   .project-art { grid-area: art; width: 1.9rem; border-radius: 0.32rem; }
   .project-title { grid-area: title; font-size: clamp(1.12rem, 4.9vw, 1.35rem); }
-  .project-link { grid-area: link; min-height: 1.94rem; margin-top: 0; padding-inline: 0.4rem; font-size: 0.8rem; }
+  .project-link, .project-status { grid-area: link; min-height: 1.94rem; margin-top: 0; padding-inline: 0.4rem; font-size: 0.8rem; }
   .project-description { grid-area: description; margin-top: 0; line-height: 1.26; }
   .project-card .tag-list { grid-area: tags; margin-top: 0; }
   .tag-list { gap: 0.2rem 0.24rem; }
@@ -554,13 +560,20 @@ a:focus-visible {
   .sticky-note { padding-block: 0.6rem 0.65rem; }
 }
 
+@media (min-width: 37.01rem) and (max-height: 48rem) {
+  .projects-view .notebook-page { padding-block: 1.45rem 0.9rem; }
+  .projects-view .page-title { margin-bottom: 1.15rem; }
+  .project-list { gap: 0.7rem; }
+  .project-card { padding-block: 0.65rem; }
+}
+
 @media (max-width: 37rem) and (max-height: 39rem) {
   .sticky-note { padding-inline: 0.65rem; font-size: 1.15rem; }
   .projects-view .notebook-page { width: calc(100% - 1.55rem); }
   .projects-view .page-title { font-size: 2.26rem; margin-bottom: 0.67rem; }
   .project-card { padding: 0.38rem 0.43rem; row-gap: 0.21rem; }
   .project-art { width: 1.65rem; }
-  .project-link { min-height: 1.68rem; padding-block: 0.12rem; }
+  .project-link, .project-status { min-height: 1.68rem; padding-block: 0.12rem; }
   .project-card .tag-list li { padding-inline: 0.23rem; }
 
   .language-list { gap: 0.55rem; }

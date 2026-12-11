@@ -412,6 +412,9 @@ a:focus-visible {
   display: flex;
   align-items: center;
   gap: 0.72rem;
+}
+
+.ruled-title, .skill-group h2 {
   color: var(--ink);
   font-size: clamp(1.05rem, 2.6vw, 1.32rem);
   font-weight: 730;
@@ -476,6 +479,21 @@ a:focus-visible {
   background: var(--chip-edge);
 }
 
+.skill-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.9rem, 3vh, 1.55rem) clamp(1.15rem, 5vw, 2.7rem);
+  margin-top: clamp(1.1rem, 4.3vh, 2.15rem);
+}
+
+.skill-group {
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--edge);
+}
+
+.skill-group:last-child { grid-column: 1 / -1; }
+.skill-group .tag-list { margin-top: 0.52rem; }
+
 .pencil-trail {
   position: fixed;
   z-index: 4;
@@ -529,6 +547,7 @@ a:focus-visible {
   .project-card .tag-list { grid-area: tags; margin-top: 0; }
   .tag-list { gap: 0.2rem 0.24rem; }
   .tag-list li { padding: 0.18rem 0.31rem; font-size: 0.75rem; }
+  .skill-groups { grid-template-columns: 1fr; }
 }
 
 @media (max-height: 39rem) {
@@ -547,6 +566,14 @@ a:focus-visible {
   .project-art { width: 1.65rem; }
   .project-link { min-height: 1.68rem; padding-block: 0.12rem; }
   .project-card .tag-list li { padding-inline: 0.23rem; }
+
+  .language-list { gap: 0.55rem; }
+  .language-list li { gap: 0.32rem; }
+  .file-sheet { width: 3rem; }
+  .skill-groups { gap: 0.55rem; margin-top: 0.85rem; }
+  .skill-group { padding-top: 0.4rem; }
+  .skill-group h2 { line-height: 1.22; }
+  .skill-group .tag-list { margin-top: 0.3rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -31,7 +31,7 @@ function typeGreeting() {
       line.output.textContent = line.text.slice(0, position);
 
       if (position < line.text.length && !reducedMotion.matches) {
-        window.setTimeout(typeCharacter, 55);
+        window.setTimeout(typeCharacter, 105);
         return;
       }
 

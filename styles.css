@@ -404,6 +404,14 @@ a:focus-visible {
 
 .project-link:hover { background: var(--highlight); }
 
+.project-actions {
+  align-self: start;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.project-actions > .project-link { margin-top: 0; }
+
 .project-status {
   border-color: var(--chip-edge);
   background: var(--chip);
@@ -545,6 +553,8 @@ a:focus-visible {
   .project-art { grid-area: art; width: 1.9rem; border-radius: 0.32rem; }
   .project-title { grid-area: title; font-size: clamp(1.12rem, 4.9vw, 1.35rem); }
   .project-link, .project-status { grid-area: link; min-height: 1.94rem; margin-top: 0; padding-inline: 0.4rem; font-size: 0.8rem; }
+  .project-actions { grid-area: link; gap: 0.2rem; }
+  .project-actions > :is(.project-link, .project-status) { grid-area: auto; }
   .project-description { grid-area: description; margin-top: 0; line-height: 1.26; }
   .project-card .tag-list { grid-area: tags; margin-top: 0; }
   .tag-list { gap: 0.2rem 0.24rem; }
